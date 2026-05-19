@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Grove Creative — Professional event photo and video production." />
+  <title>Grove Creative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gc-black:       #000000;
+      --gc-white:       #ffffff;
+      --gc-blue:        #1FA3E0;
+      --gc-blue-lt:     #4BBDE8;
+      --gc-blue-dim:    rgba(31, 163, 224, 0.15);
+      --gc-shadow:      #3C3C3C;
+      --gc-surface:     #0d0d0d;
+      --gc-border:      rgba(255, 255, 255, 0.1);
+
+      /* Velvet Pulse — DJ Gator accent, used sparingly */
+      --vp:             #7B3FA0;
+      --vp-glow:        rgba(123, 63, 160, 0.18);
+
+      --radius:         14px;
+      --font:           'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font);
+      background-color: var(--gc-black);
+      color: var(--gc-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Page layout ─── */
+    .page {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 52px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Velvet Pulse ambient glow — subtle, bottom-left */
+    .page::before {
+      content: '';
+      position: fixed;
+      bottom: -120px;
+      left: -80px;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, var(--vp-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Blue ambient glow — top-right */
+    .page::after {
+      content: '';
+      position: fixed;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(31, 163, 224, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Card ─── */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ─── Logo ─── */
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .logo-ring {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-ring img {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+    }
+
+    .wordmark {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ─── Divider ─── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(31,163,224,0.3), transparent);
+      margin-bottom: 32px;
+    }
+
+    /* ─── Headline ─── */
+    .headline {
+      font-size: clamp(28px, 7vw, 36px);
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--gc-white);
+      margin-bottom: 12px;
+    }
+
+    .headline .accent {
+      color: var(--gc-blue);
+    }
+
+    .sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      line-height: 1.65;
+      max-width: 280px;
+      margin-bottom: 40px;
+    }
+
+    /* ─── CTA Buttons ─── */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+      gap: 12px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      opacity: 0.88;
+    }
+
+    /* Primary — Portfolio */
+    .btn-primary {
+      background: var(--gc-blue);
+      color: var(--gc-black);
+      box-shadow: 0 4px 24px rgba(31, 163, 224, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--gc-blue-lt);
+      box-shadow: 0 6px 32px rgba(31, 163, 224, 0.45);
+    }
+
+    /* Secondary — Book */
+    .btn-secondary {
+      background: var(--gc-surface);
+      color: var(--gc-white);
+      border: 1px solid var(--gc-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(31,163,224,0.35);
+      box-shadow: 0 0 20px rgba(31,163,224,0.08);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-primary .btn-icon {
+      background: rgba(0,0,0,0.15);
+    }
+
+    .btn-secondary .btn-icon {
+      background: rgba(31,163,224,0.12);
+    }
+
+    .btn-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-label {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .btn-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .btn-hint {
+      font-size: 11px;
+      opacity: 0.6;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-arrow {
+      font-size: 16px;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+
+    /* ─── Partnership badge ─── */
+    .badge-wrap {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-line {
+      width: 24px;
+      height: 1px;
+      background: var(--vp);
+      opacity: 0.5;
+    }
+
+    .badge-text {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--vp);
+      opacity: 0.7;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 48px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <div class="logo-ring">
+          <!-- Logo PNG — gc-logo-black.png must be in the same folder as this HTML file -->
+          <img src="_Attachments/Visual_Identity/gc-logo-black.png" alt="Grove Creative" width="48" height="48" style="object-fit:contain;" />
+        </div>
+        <div class="wordmark">Grove Creative</div>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- Headline -->
+      <h1 class="headline">Every event.<br>Covered <span class="accent">right.</span></h1>
+      <p class="sub">Event production for mitzvahs, weddings, corporate events, and more that want high-end coverage.</p>
+
+      <!-- CTAs -->
+      <div class="cta-stack">
+
+        <!-- Portfolio -->
+        <a href="YOUR_PARTYSLATE_URL_HERE" target="_blank" rel="noopener" class="btn btn-primary">
+          <div class="btn-icon">
+            <!-- Gallery icon -->
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor"/>
+              <rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor"/>
+              <rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor"/>
+              <rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="btn-label">
+            <span class="btn-title">View Our Work</span>
+            <span class="btn-hint">Portfolio &amp; past events</span>
+          </div>
+          <span class="btn-arrow">→</span>
+        </a>
+
+        <!-- Booking -->
+        <a href="YOUR_CHECKCHERRY_URL_HERE" target="_blank" rel="noopener" class="btn btn-secondary">
+          <div class="btn-icon">
+            <!-- Calendar icon -->
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="16" height="14" rx="2" stroke="#1FA3E0" stroke-width="1.6"/>
+              <path d="M2 8h16" stroke="#1FA3E0" stroke-width="1.6"/>
+              <path d="M6 2v3M14 2v3" stroke="#1FA3E0" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="7" cy="12" r="1" fill="#1FA3E0"/>
+              <circle cx="10" cy="12" r="1" fill="#1FA3E0"/>
+              <circle cx="13" cy="12" r="1" fill="#1FA3E0"/>
+            </svg>
+          </div>
+          <div class="btn-label">
+            <span class="btn-title">Book Your Event</span>
+            <span class="btn-hint">Check availability &amp; get started</span>
+          </div>
+          <span class="btn-arrow">→</span>
+        </a>
+
+      </div>
+
+      <!-- DJ Gator partnership badge — subtle velvet pulse accent -->
+      <div class="badge-wrap">
+        <div class="badge-line"></div>
+        <div class="badge-text">In partnership with DJ Gator</div>
+        <div class="badge-line"></div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">© 2026 Grove Creative</div>
+  </div>
+</body>
+</html>
